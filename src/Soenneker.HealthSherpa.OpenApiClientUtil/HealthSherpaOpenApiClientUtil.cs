@@ -18,9 +18,10 @@ public sealed class HealthSherpaOpenApiClientUtil : IHealthSherpaOpenApiClientUt
 
     public HealthSherpaOpenApiClientUtil(IHealthSherpaOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<HealthSherpaOpenApiClient>(async token =>
+        _client = new AsyncSingleton<HealthSherpaOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IHealthSherpaOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
