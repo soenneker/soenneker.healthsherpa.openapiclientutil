@@ -14,6 +14,7 @@ namespace Soenneker.HealthSherpa.OpenApiClientUtil;
 /// <inheritdoc cref="IHealthSherpaOpenApiClientUtil" />
 public sealed class HealthSherpaOpenApiClientUtil : IHealthSherpaOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<HealthSherpaOpenApiClient> _client;
 
     public HealthSherpaOpenApiClientUtil(IHealthSherpaOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class HealthSherpaOpenApiClientUtil : IHealthSherpaOpenApiClientUt
             var clientProvider = (IHealthSherpaOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new HealthSherpaOpenApiClient(requestAdapter);
         });
