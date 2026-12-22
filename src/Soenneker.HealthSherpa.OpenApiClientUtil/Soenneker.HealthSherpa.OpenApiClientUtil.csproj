@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.HealthSherpa.HttpClients" Version="11.0.156" />
+        <PackageReference Include="Soenneker.HealthSherpa.HttpClients" Version="11.0.161" />
         <PackageReference Include="Soenneker.HealthSherpa.OpenApiClient" Version="11.0.61" />
     </ItemGroup>
 </Project>
